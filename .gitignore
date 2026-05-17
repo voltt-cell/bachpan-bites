@@ -1,0 +1,83 @@
+# ─── Dependencies ────────────────────────────────────────────────
+node_modules
+.pnp
+.pnp.js
+.pnp.*
+.yarn/cache
+.yarn/install-state.gz
+.yarn/build-state.yml
+.yarn/unplugged
+
+# ─── Build output ────────────────────────────────────────────────
+.next
+out
+build
+dist
+
+# ─── Production / runtime ────────────────────────────────────────
+.vercel
+.netlify
+
+# ─── Type checker / Next plugin ──────────────────────────────────
+*.tsbuildinfo
+next-env.d.ts
+
+# ─── Testing ────────────────────────────────────────────────────
+coverage
+.nyc_output
+*.lcov
+.swc
+
+# ─── Local databases (SQLite + WAL/SHM/journal sidecars) ────────
+local.db
+local.db-journal
+local.db-wal
+local.db-shm
+*.sqlite
+*.sqlite3
+drizzle/meta
+
+# ─── Environment & secrets ──────────────────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production
+.env.production.local
+.env*.local
+
+# ─── Logs ───────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs
+
+# ─── OS junk ────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ─── Editors / IDEs ─────────────────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea
+.cursor
+*.iml
+*.swp
+*.swo
+*~
+
+# ─── Misc temp ──────────────────────────────────────────────────
+*.tmp
+*.temp
+.cache
+tmp
