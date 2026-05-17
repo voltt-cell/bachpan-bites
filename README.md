@@ -2,7 +2,6 @@
 
 A full nostalgic-snacks e-commerce site — Khatori Khatta, Magic Pops, Coffy Bite, Parle-G, all the 90s legends — built end-to-end.
 
-**Inspired by:** [bachpankapyaar.shop](https://bachpankapyaar.shop)
 
 ## Stack
 
