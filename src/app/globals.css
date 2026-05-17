@@ -54,8 +54,14 @@
   }
 }
 
+/* ─── Brand utilities ──────────────────────────────────────────── */
+
 .font-display {
   font-family: var(--font-display), Georgia, serif;
+}
+
+.font-hand {
+  font-family: var(--font-hand), "Caveat", cursive;
 }
 
 .bb-gradient {
@@ -65,4 +71,152 @@
     hsl(36 91% 56%) 50%,
     hsl(350 80% 60%) 100%
   );
+}
+
+.bb-text-gradient {
+  background-image: linear-gradient(
+    135deg,
+    hsl(14 88% 50%) 0%,
+    hsl(36 91% 56%) 50%,
+    hsl(350 80% 60%) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─── Scrapbook / sticker utilities ────────────────────────────── */
+
+/* Wavy hand-drawn underline beneath important words.
+   Uses an inline SVG so it stays crisp at any size. */
+.bb-wavy {
+  position: relative;
+  display: inline-block;
+}
+.bb-wavy::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.45em;
+  height: 0.35em;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'><path d='M2 8 Q 12 2, 22 8 T 42 8 T 62 8 T 82 8 T 100 8' stroke='%23e11d48' stroke-width='3' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+/* Sticker — chunky white border, drop shadow, slight tilt. */
+.bb-sticker {
+  background: white;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.85rem;
+  border: 2px solid hsl(22 35% 14%);
+  box-shadow: 0 4px 0 hsl(22 35% 14% / 0.85);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+.bb-sticker.bb-tilt-l { transform: rotate(-3deg); }
+.bb-sticker.bb-tilt-r { transform: rotate(3deg); }
+
+/* Washi-tape strip — translucent yellow band, slightly rotated, with torn edges */
+.bb-tape {
+  position: absolute;
+  top: -10px;
+  background: repeating-linear-gradient(
+    45deg,
+    hsl(50 95% 70% / 0.85) 0 6px,
+    hsl(50 95% 78% / 0.85) 6px 12px
+  );
+  border-left: 1px dashed hsl(22 35% 14% / 0.25);
+  border-right: 1px dashed hsl(22 35% 14% / 0.25);
+  height: 22px;
+  width: 90px;
+  transform: rotate(-6deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.bb-tape-pink {
+  background: repeating-linear-gradient(
+    45deg,
+    hsl(350 95% 75% / 0.85) 0 6px,
+    hsl(350 95% 82% / 0.85) 6px 12px
+  );
+}
+.bb-tape-mint {
+  background: repeating-linear-gradient(
+    45deg,
+    hsl(150 60% 70% / 0.85) 0 6px,
+    hsl(150 60% 78% / 0.85) 6px 12px
+  );
+}
+
+/* "Stamp" badge — like a passport stamp */
+.bb-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  transform: rotate(-4deg);
+  background: hsl(40 56% 97% / 0.6);
+}
+
+/* Notebook paper background — for testimonial/story sections */
+.bb-paper {
+  background-color: hsl(40 70% 96%);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 31px,
+      hsl(212 60% 80% / 0.4) 31px,
+      hsl(212 60% 80% / 0.4) 32px
+    );
+}
+
+/* Polaroid frame */
+.bb-polaroid {
+  background: white;
+  padding: 12px 12px 50px;
+  box-shadow: 0 6px 18px rgba(20, 12, 6, 0.18);
+  border-radius: 4px;
+}
+
+/* Wiggle on hover */
+@keyframes bb-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+.bb-wiggle:hover { animation: bb-wiggle 0.5s ease-in-out; }
+
+/* Marquee / announcement bar scroll */
+@keyframes bb-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.bb-marquee {
+  animation: bb-marquee 40s linear infinite;
+}
+
+/* "Sticker" hover lift */
+.bb-card-sticker {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.bb-card-sticker:hover {
+  transform: translateY(-3px) rotate(-0.5deg);
+  box-shadow: 0 12px 30px hsl(22 35% 14% / 0.12);
+}
+
+/* Dotted border (like a kid drew it) */
+.bb-dashed {
+  border: 2px dashed hsl(22 35% 14% / 0.25);
 }

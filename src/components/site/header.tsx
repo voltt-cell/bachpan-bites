@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/store/cart";
-import { ShoppingBag, Sparkles, Menu, User } from "lucide-react";
+import { ShoppingBag, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { siteConfig } from "@/lib/site-config";
+import { Logo } from "@/components/site/logo";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -30,22 +30,10 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 w-full border-b-2 border-foreground/10 bg-background/85 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-display font-bold text-xl"
-        >
-          <span className="bb-gradient inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-md">
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <span className="leading-tight">
-            {siteConfig.name.split(" ")[0]}
-            <span className="text-primary">
-              {" "}
-              {siteConfig.name.split(" ").slice(1).join(" ")}
-            </span>
-          </span>
+        <Link href="/" className="text-xl">
+          <Logo size={36} />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">

@@ -1,23 +1,21 @@
 import Link from "next/link";
-import { Sparkles, Instagram, Mail, Phone } from "lucide-react";
+import { Instagram, Mail, Phone } from "lucide-react";
+import { Logo } from "@/components/site/logo";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-border/60 bg-card/60">
+    <footer className="mt-20 border-t-2 border-foreground/10 bg-card/60">
       <div className="container py-12 grid gap-10 md:grid-cols-4">
         <div>
-          <Link
-            href="/"
-            className="flex items-center gap-2 font-display font-bold text-xl mb-3"
-          >
-            <span className="bb-gradient inline-flex h-8 w-8 items-center justify-center rounded-full text-white">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            {siteConfig.name}
+          <Link href="/" className="text-xl mb-3 inline-block">
+            <Logo size={32} />
           </Link>
-          <p className="text-sm text-muted-foreground max-w-xs">
+          <p className="text-sm text-muted-foreground max-w-xs mt-3">
             {siteConfig.tagline}
+          </p>
+          <p className="font-hand text-2xl text-primary mt-4 leading-tight">
+            Khao yaado ka swaad ✨
           </p>
         </div>
         <div>

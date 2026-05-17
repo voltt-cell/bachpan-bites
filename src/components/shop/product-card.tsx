@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/store/cart";
 import { formatINR } from "@/lib/money";
 import { toast } from "@/components/ui/toaster";
@@ -35,11 +34,19 @@ export function ProductCard({ product }: { product: ProductCardProduct }) {
   const discountPct = showStrike
     ? Math.round(((showStrike - finalPrice) / showStrike) * 100)
     : 0;
-  const firstImage = product.images?.split(",").map((s) => s.trim()).filter(Boolean)[0];
+  const firstImage = product.images
+    ?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)[0];
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all hover:shadow-lg hover:-translate-y-0.5">
-      <Link href={`/product/${product.slug}`} className="block">
+    <div className="group relative flex flex-col overflow-visible rounded-2xl border-2 border-foreground/10 bg-card shadow-sm bb-card-sticker">
+      {/* Washi-tape on featured */}
+      {product.isFeatured && (
+        <span className="bb-tape bb-tape-pink left-4 -top-2.5" />
+      )}
+
+      <Link href={`/product/${product.slug}`} className="block rounded-t-2xl overflow-hidden">
         <div className="aspect-[4/3] flex items-center justify-center bg-gradient-to-br from-amber-100 via-rose-100 to-orange-100 select-none transition-transform group-hover:scale-105 overflow-hidden">
           {firstImage ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -50,37 +57,42 @@ export function ProductCard({ product }: { product: ProductCardProduct }) {
               loading="lazy"
             />
           ) : (
-            <span aria-hidden className="text-7xl">
+            <span aria-hidden className="text-7xl drop-shadow-sm">
               {product.emoji}
             </span>
           )}
         </div>
       </Link>
+
       <div className="flex flex-1 flex-col p-4">
+        {/* Discount stamp */}
         {discountPct > 0 && (
-          <Badge variant="destructive" className="absolute top-3 left-3">
+          <span className="absolute top-3 left-3 bb-stamp text-primary bg-white">
             {discountPct}% off
-          </Badge>
+          </span>
         )}
+        {/* Featured stamp */}
         {product.isFeatured && (
-          <Badge variant="secondary" className="absolute top-3 right-3">
-            Bestseller
-          </Badge>
+          <span className="absolute top-3 right-3 bb-stamp text-accent bg-white">
+            ⭐ Bestseller
+          </span>
         )}
+
         <Link href={`/product/${product.slug}`}>
-          <h3 className="font-display text-lg font-bold leading-tight hover:text-primary">
+          <h3 className="font-display text-lg font-black leading-tight hover:text-primary">
             {product.name}
           </h3>
         </Link>
         {product.tagline && (
-          <p className="text-xs text-muted-foreground line-clamp-2 mt-1">
+          <p className="font-hand text-xl text-foreground/65 line-clamp-2 mt-0.5 leading-tight">
             {product.tagline}
           </p>
         )}
+
         <div className="mt-3 flex items-end justify-between">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-display text-lg font-bold">
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-xl font-black">
                 {formatINR(finalPrice)}
               </span>
               {showStrike && (
@@ -90,7 +102,7 @@ export function ProductCard({ product }: { product: ProductCardProduct }) {
               )}
             </div>
             {product.stock > 0 && product.stock < 10 && (
-              <p className="text-[10px] text-amber-700 mt-0.5">
+              <p className="font-hand text-base text-amber-700 leading-none mt-0.5">
                 Only {product.stock} left!
               </p>
             )}

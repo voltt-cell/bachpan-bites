@@ -49,6 +49,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "serif"],
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
+        hand: ["var(--font-hand)", "Caveat", "cursive"],
       },
       keyframes: {
         "accordion-down": {

@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { CandyIcon } from "@/components/site/logo";
 
 export default function CustomerLoginPage() {
   const router = useRouter();
@@ -38,9 +38,7 @@ export default function CustomerLoginPage() {
     <div className="container py-16 max-w-md">
       <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
         <div className="text-center mb-6">
-          <div className="bb-gradient mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full text-white shadow-md mb-3">
-            <Sparkles className="h-5 w-5" />
-          </div>
+          <CandyIcon size={56} className="mx-auto mb-3 bb-wiggle" />
           <h1 className="font-display text-2xl font-bold">Welcome back</h1>
           <p className="text-sm text-muted-foreground">
             Sign in to track orders and write reviews.
