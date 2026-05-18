@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ProductCard } from "@/components/shop/product-card";
 import { getCategoriesQuery, getProductsQuery } from "@/server/queries";
 import { cn } from "@/lib/utils";
+import { ShopGrid } from "@/components/shop/shop-grid";
 
 export const dynamic = "force-dynamic";
 
@@ -49,11 +50,7 @@ export default function ShopPage({ searchParams }: Props) {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
+        <ShopGrid products={products} />
       )}
     </div>
   );

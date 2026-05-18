@@ -9,8 +9,8 @@ import { Label } from "@/components/ui/label";
 
 export default function AdminLogin() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@bachpanbites.in");
-  const [password, setPassword] = useState("admin12345");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -74,7 +74,7 @@ export default function AdminLogin() {
           </Button>
         </form>
         <p className="text-xs text-center text-muted-foreground mt-4">
-          Default: admin@bachpanbites.in / admin12345
+          Admin panel access only.
         </p>
       </div>
     </div>

@@ -33,6 +33,7 @@ import {
 } from "@/lib/auth";
 import { generateOrderNumber, slugify } from "@/lib/utils";
 import { uploadImageToR2, isR2Configured } from "@/lib/r2";
+import { sendOrderConfirmation, sendShippingNotification } from "@/lib/email";
 
 type AppEnv = {
   Variables: {
@@ -42,6 +43,12 @@ type AppEnv = {
 };
 
 export const app = new Hono<AppEnv>().basePath("/api");
+
+// Global error handler
+app.onError((err, c) => {
+  console.error("[API Error]", err.message);
+  return c.json({ error: "Internal server error" }, 500);
+});
 
 // ---------- Public: catalog -----------------------------------------------
 
@@ -253,7 +260,10 @@ app.post("/orders/verify", zValidator("json", VerifyBody), async (c) => {
 
   const secret = process.env.RAZORPAY_KEY_SECRET;
   if (!secret) {
-    // Dev fallback: mark paid without verifying
+    // Dev fallback: mark paid without verifying — ONLY in development
+    if (process.env.NODE_ENV === "production") {
+      return c.json({ error: "Payment verification not configured" }, 500);
+    }
     db.update(orders)
       .set({
         paymentStatus: "paid",
@@ -327,6 +337,18 @@ app.post("/orders/verify", zValidator("json", VerifyBody), async (c) => {
         .run();
     }
   }
+
+  // Send order confirmation email (fire-and-forget)
+  sendOrderConfirmation({
+    orderNumber: order.orderNumber,
+    customerName: order.customerName,
+    customerEmail: order.customerEmail,
+    items: items.map((i) => ({ productName: i.productName, qty: i.qty, lineTotalPaise: i.lineTotalPaise, emoji: i.emoji })),
+    subtotalPaise: order.subtotalPaise,
+    discountPaise: order.discountPaise,
+    shippingPaise: order.shippingPaise,
+    totalPaise: order.totalPaise,
+  }).catch((e) => console.error("Email send failed:", e.message));
 
   return c.json({ ok: true });
 });
@@ -778,16 +800,39 @@ const OrderUpdate = z.object({
     .enum(["pending", "paid", "failed", "refunded", "cancelled"])
     .optional(),
   notes: z.string().optional(),
+  trackingId: z.string().optional().nullable(),
+  trackingCarrier: z.string().optional().nullable(),
+  trackingLink: z.string().optional().nullable(),
 });
 
 app.put("/admin/orders/:id", zValidator("json", OrderUpdate), (c) => {
   const id = Number(c.req.param("id"));
+  const data = c.req.valid("json");
   const updated = db
     .update(orders)
-    .set({ ...c.req.valid("json"), updatedAt: new Date() })
+    .set({ ...data, updatedAt: new Date() })
     .where(eq(orders.id, id))
     .returning()
     .get();
+
+  // Send shipping notification when status changes to shipped
+  if (data.fulfillmentStatus === "shipped") {
+    const items = db.select().from(orderItems).where(eq(orderItems.orderId, id)).all();
+    sendShippingNotification({
+      orderNumber: updated.orderNumber,
+      customerName: updated.customerName,
+      customerEmail: updated.customerEmail,
+      items: items.map((i) => ({ productName: i.productName, qty: i.qty, lineTotalPaise: i.lineTotalPaise, emoji: i.emoji })),
+      subtotalPaise: updated.subtotalPaise,
+      discountPaise: updated.discountPaise,
+      shippingPaise: updated.shippingPaise,
+      totalPaise: updated.totalPaise,
+      trackingId: updated.trackingId,
+      trackingCarrier: updated.trackingCarrier,
+      trackingLink: updated.trackingLink,
+    }).catch((e) => console.error("Shipping email failed:", e.message));
+  }
+
   return c.json({ order: updated });
 });
 

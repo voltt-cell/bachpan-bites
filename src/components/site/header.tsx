@@ -7,6 +7,7 @@ import { ShoppingBag, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/site/logo";
+import { motion, AnimatePresence } from "framer-motion";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -74,11 +75,20 @@ export function Header() {
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Cart</span>
-            {totalQty > 0 && (
-              <span className="absolute -top-1 -right-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
-                {totalQty}
-              </span>
-            )}
+            <AnimatePresence mode="popLayout">
+              {totalQty > 0 && (
+                <motion.span
+                  key={totalQty}
+                  initial={{ scale: 0.3, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.3, opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                  className="absolute -top-1 -right-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
+                >
+                  {totalQty}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </Button>
           <Button
             variant="ghost"

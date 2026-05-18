@@ -168,6 +168,10 @@ export const orders = sqliteTable(
     razorpayPaymentId: text("razorpay_payment_id"),
     razorpaySignature: text("razorpay_signature"),
     notes: text("notes"),
+    /** Tracking info — set by admin when order is shipped */
+    trackingId: text("tracking_id"),
+    trackingCarrier: text("tracking_carrier"),
+    trackingLink: text("tracking_link"),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),

@@ -121,8 +121,8 @@ export default function AccountPage() {
           Your past orders will appear here.
         </div>
       ) : (
-        <div className="rounded-2xl border border-border bg-card overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="rounded-2xl border border-border bg-card overflow-hidden overflow-x-auto">
+          <table className="w-full text-sm min-w-[500px]">
             <thead className="bg-muted/50 text-left text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
                 <th className="p-3 font-medium">Order</th>
@@ -133,8 +133,8 @@ export default function AccountPage() {
             </thead>
             <tbody>
               {orders.map((o) => (
-                <tr key={o.id} className="border-t border-border">
-                  <td className="p-3 font-mono font-bold">{o.orderNumber}</td>
+                <tr key={o.id} className="border-t border-border hover:bg-muted/30 cursor-pointer" onClick={() => router.push(`/orders/${o.orderNumber}`)}>
+                  <td className="p-3 font-mono font-bold text-primary">{o.orderNumber}</td>
                   <td className="p-3 text-muted-foreground">
                     {new Date(o.createdAt * 1000).toLocaleDateString()}
                   </td>

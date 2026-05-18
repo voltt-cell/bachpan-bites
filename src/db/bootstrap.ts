@@ -158,6 +158,15 @@ export function bootstrapSchema(dbFile: string) {
   if (!cols.some((c) => c.name === "customer_id")) {
     db.exec(`ALTER TABLE orders ADD COLUMN customer_id INTEGER`);
   }
+  if (!cols.some((c) => c.name === "tracking_id")) {
+    db.exec(`ALTER TABLE orders ADD COLUMN tracking_id TEXT`);
+  }
+  if (!cols.some((c) => c.name === "tracking_carrier")) {
+    db.exec(`ALTER TABLE orders ADD COLUMN tracking_carrier TEXT`);
+  }
+  if (!cols.some((c) => c.name === "tracking_link")) {
+    db.exec(`ALTER TABLE orders ADD COLUMN tracking_link TEXT`);
+  }
 
   db.close();
 }
